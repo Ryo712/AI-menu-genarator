@@ -1,0 +1,84 @@
+<% content_for(:title, "AI Menu Generator - 冷蔵庫の食材からレシピを自動生成") %>
+
+<div class="flex flex-col items-center justify-center min-h-[85vh] px-4 py-12">
+
+  <!-- Hero Section -->
+  <div class="text-center mb-12 animate-fade-in">
+    <div class="inline-flex items-center justify-center w-20 h-20 mb-6 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg shadow-amber-500/30">
+      <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+      </svg>
+    </div>
+    <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-amber-200 via-orange-200 to-amber-200 bg-clip-text text-transparent">
+      AI Menu Generator
+    </h1>
+    <p class="text-lg text-white/60 max-w-md mx-auto leading-relaxed">
+      冷蔵庫にある食材を入力するだけで<br class="sm:hidden">
+      AIがおすすめレシピを提案します
+    </p>
+  </div>
+
+  <!-- Card -->
+  <div class="w-full max-w-lg">
+    <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl shadow-black/20">
+
+      <!-- Header with counter -->
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-semibold text-white/90 flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+          食材を入力
+        </h2>
+        <div class="flex items-center gap-1.5 text-sm">
+          <span id="ingredients-counter" class="text-white/40">0</span>
+          <span class="text-white/30">/ 3+</span>
+        </div>
+      </div>
+
+      <%= form_with url: generate_recipe_path, method: :post, local: true, data: { turbo: false }, id: "recipe-form", class: "space-y-4" do |f| %>
+        <!-- Ingredient fields list -->
+        <div id="ingredients-list" class="space-y-3">
+          <div class="ingredient-field group flex items-center gap-3">
+            <div class="flex-1 relative">
+              <input type="text"
+                     name="ingredients[]"
+                     placeholder="例：トマト"
+                     class="ingredient-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-amber-400/60 focus:border-transparent backdrop-blur-sm transition-all duration-300"
+                     autocomplete="off" />
+            </div>
+            <div class="w-9"></div>
+          </div>
+        </div>
+
+        <!-- Add button -->
+        <button type="button"
+                id="add-ingredient-btn"
+                class="w-full py-3 border-2 border-dashed border-white/15 rounded-xl text-white/50 hover:text-amber-400 hover:border-amber-400/40 hover:bg-amber-400/5 transition-all duration-300 flex items-center justify-center gap-2 group">
+          <svg class="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          <span class="text-sm font-medium">食材を追加</span>
+        </button>
+
+        <!-- Hint -->
+        <p class="text-xs text-white/30 text-center">
+          ※ 3つ以上の食材を入力すると「レシピを作る」ボタンが有効になります
+        </p>
+
+        <!-- Submit button -->
+        <button type="submit"
+                id="submit-recipe-btn"
+                disabled
+                class="w-full py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-lg rounded-xl shadow-lg transition-all duration-300 opacity-40 cursor-not-allowed">
+          <span class="flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            レシピを作る
+          </span>
+        </button>
+      <% end %>
+    </div>
+  </div>
+</div>
